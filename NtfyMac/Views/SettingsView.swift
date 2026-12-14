@@ -108,7 +108,7 @@ struct SettingsView: View {
                     in: 5...100,
                     step: 5
                 )
-                Text("Files larger than this limit cannot be attached to messages.")
+                Text("Files larger than this limit cannot be attached to messages. When viewing a text attachment, it will be truncated at this limit.")
                     .appFont(.caption)
                     .foregroundStyle(.secondary)
             }

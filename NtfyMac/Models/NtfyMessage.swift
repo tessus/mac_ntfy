@@ -295,6 +295,31 @@ struct NtfyAttachment: Codable, Equatable, Hashable {
         return [".png", ".jpg", ".jpeg", ".gif", ".webp", ".heic"].contains { lower.hasSuffix($0) }
     }
 
+    var isText: Bool {
+        if let type, !type.isEmpty {
+            return type.hasPrefix("text/")
+        }
+
+        let textExtensions: Set<String> = [
+            "asc", "ascii", "c", "cc", "cfg", "conf", "cpp", "css",
+            "csv", "cxx", "ddl", "diff", "dot", "gv", "h", "hh",
+            "htm", "html", "hxx", "ini", "js", "json", "log",
+            "markdown", "md", "patch", "pl", "pm", "properties",
+            "py", "rs", "rst", "sh", "sql", "srt", "svg", "swift",
+            "template", "tex", "text", "toml", "ts", "tsv", "txt",
+            "xml", "yaml", "yml"
+        ]
+
+        let nameExtension = URL(fileURLWithPath: name)
+            .pathExtension.lowercased()
+        if textExtensions.contains(nameExtension) {
+            return true
+        }
+
+        let urlExtension = fileURL?.pathExtension.lowercased() ?? ""
+        return textExtensions.contains(urlExtension)
+    }
+
     var isHostedByNtfy: Bool {
         expires != nil
     }
